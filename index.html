@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MedSleep UK – Sleep Health, Sleeping Aids and Better Rest</title>
+
+<meta name="description" content="Discover MedSleep UK and explore sleep health, better bedtime habits, sleeping aids, and responsible approaches to improving your sleep quality.">
+
+<meta name="keywords" content="MedSleep UK, sleeping aids UK, better sleep, sleep health, sleep support, insomnia awareness, healthy sleep habits, sleep solutions">
+
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101d35">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f7fb;
+    color: #233148;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #101d35, #203b60);
+    color: white;
+    padding: 90px 0;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: rgba(117, 177, 222, .12);
+    right: -100px;
+    top: -150px;
+    filter: blur(5px);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+.eyebrow {
+    color: #a8d7ef;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 70px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    max-width: 620px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #d0dbea;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 27px;
+    border-radius: 5px;
+    background: #a9d9ed;
+    color: #10223b;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+.intro {
+    padding: 90px 0 65px;
+    text-align: center;
+}
+
+.intro h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    color: #142a46;
+    margin-bottom: 20px;
+}
+
+.intro p {
+    max-width: 790px;
+    margin: auto;
+    line-height: 1.9;
+    color: #65748a;
+    font-size: 15px;
+}
+
+/* Sticky pinned image stacking */
+
+.story {
+    padding: 50px 0 100px;
+}
+
+.story-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.story-heading h2 {
+    color: #142a46;
+    font-size: clamp(30px, 4vw, 44px);
+    margin-bottom: 15px;
+}
+
+.story-heading p {
+    color: #78879b;
+    line-height: 1.8;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.story-images {
+    position: sticky;
+    top: 90px;
+    height: 470px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #dce7f1;
+}
+
+.story-image {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity .8s ease, transform 1s ease;
+}
+
+.story-image.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 25px 25px;
+    color: white;
+    background: linear-gradient(transparent, rgba(10,25,45,.85));
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.story-text {
+    display: flex;
+    flex-direction: column;
+    gap: 75px;
+}
+
+.story-block {
+    min-height: 390px;
+    padding: 35px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: .35;
+    transform: translateY(35px);
+    transition: .7s ease;
+}
+
+.story-block.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.number {
+    color: #6298bd;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.story-block h3 {
+    font-size: 30px;
+    color: #162c48;
+    margin-bottom: 20px;
+}
+
+.story-block p {
+    color: #64748a;
+    line-height: 1.95;
+    font-size: 15px;
+}
+
+.article {
+    padding: 80px 0;
+    background: white;
+}
+
+.article-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.article h2 {
+    color: #142a46;
+    font-size: 34px;
+    margin: 40px 0 17px;
+}
+
+.article p {
+    font-size: 15px;
+    line-height: 2;
+    color: #617086;
+    margin-bottom: 20px;
+}
+
+.article a {
+    color: #26769f;
+    font-weight: 700;
+}
+
+.highlight {
+    margin: 35px 0;
+    padding: 28px;
+    border-left: 4px solid #83b8d4;
+    background: #edf5fa;
+    border-radius: 4px;
+}
+
+.highlight p {
+    margin: 0;
+}
+
+.closing {
+    padding: 85px 0;
+    background: #142641;
+    text-align: center;
+    color: white;
+}
+
+.closing h2 {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.closing p {
+    max-width: 680px;
+    margin: auto;
+    color: #c5d3e4;
+    line-height: 1.9;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #0d192d;
+    color: #a9b9cb;
+    font-size: 12px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 768px) {
+    .container {
+        width: 90%;
+    }
+
+    .hero {
+        min-height: 490px;
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .story-images {
+        top: 65px;
+        height: 350px;
+        z-index: 5;
+    }
+
+    .story-text {
+        gap: 20px;
+    }
+
+    .story-block {
+        min-height: 280px;
+        padding: 35px 5px;
+    }
+
+    .story-heading {
+        margin-bottom: 35px;
+    }
+
+    .article h2 {
+        font-size: 29px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+    <div class="container hero-content reveal">
+        <div class="eyebrow">Sleep Health & Wellness</div>
+        <h1>Better Sleep Begins With Better Understanding</h1>
+        <p>
+            Explore the importance of healthy sleep, discover practical
+            bedtime habits, and learn about responsible sleep support
+            with MedSleep UK.
+        </p>
+        <a href="#article" class="hero-button">Explore Sleep Wellness</a>
+    </div>
+</header>
+
+<section class="intro reveal">
+    <div class="container">
+        <h2>Creating a Healthier Relationship With Sleep</h2>
+        <p>
+            Sleep is an essential part of everyday wellbeing. A consistent
+            routine, comfortable environment and informed healthcare
+            decisions can make a meaningful difference to how people
+            approach their nightly rest.
+        </p>
+    </div>
+</section>
+
+<section class="story">
+    <div class="container">
+
+        <div class="story-heading reveal">
+            <h2>Discover the Journey to Better Rest</h2>
+            <p>Small lifestyle changes can help create a more restful bedtime experience.</p>
+        </div>
+
+        <div class="story-grid">
+
+            <div class="story-images">
+
+                <div class="story-image active">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1000&q=85"
+                    alt="Comfortable bedroom with a peaceful and relaxing atmosphere">
+                    <div class="image-caption">A Comfortable Sleep Environment</div>
+                </div>
+
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1511295742362-92c96b5d4a75?w=1000&q=85"
+                    alt="Soft natural morning light entering a calm bedroom">
+                    <div class="image-caption">Building Consistent Sleep Habits</div>
+                </div>
+
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=1000&q=85"
+                    alt="Relaxing evening routine in a peaceful home">
+                    <div class="image-caption">Making Time for Relaxation</div>
+                </div>
+
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=1000&q=85"
+                    alt="Peaceful wellness and self-care environment">
+                    <div class="image-caption">Informed Sleep Support</div>
+                </div>
+
+            </div>
+
+            <div class="story-text">
+
+                <div class="story-block active">
+                    <div class="number">01 — SLEEP ENVIRONMENT</div>
+                    <h3>Make Your Bedroom More Restful</h3>
+                    <p>
+                        A relaxing bedroom can support a healthier bedtime
+                        routine. Comfortable bedding, suitable room
+                        temperature, reduced noise and limited light
+                        can help create an environment associated with rest.
+                        Keeping unnecessary distractions away from the
+                        sleeping area is another useful step.
+                    </p>
+                </div>
+
+                <div class="story-block">
+                    <div class="number">02 — DAILY ROUTINE</div>
+                    <h3>Develop Consistent Sleep Habits</h3>
+                    <p>
+                        Going to bed and waking up at reasonably consistent
+                        times helps establish a regular daily rhythm.
+                        Reducing late-night screen exposure and avoiding
+                        excessive caffeine later in the day may also
+                        support better sleep habits. Consistency is often
+                        more useful than constantly changing routines.
+                    </p>
+                </div>
+
+                <div class="story-block">
+                    <div class="number">03 — RELAXATION</div>
+                    <h3>Give Your Mind Time to Unwind</h3>
+                    <p>
+                        Busy schedules and everyday responsibilities can
+                        make relaxation difficult. Reading, gentle
+                        stretching, quiet music or breathing exercises
+                        may help create a calmer transition into bedtime.
+                        Finding an approach that feels comfortable can
+                        make a nightly routine easier to maintain.
+                    </p>
+                </div>
+
+                <div class="story-block">
+                    <div class="number">04 — PROFESSIONAL SUPPORT</div>
+                    <h3>Understand Your Sleep Support Options</h3>
+                    <p>
+                        Persistent sleep difficulties deserve attention.
+                        MedSleep UK presents sleep-related products and
+                        healthcare information through its online
+                        platform. Anyone considering medication should
+                        seek guidance from an appropriately qualified
+                        healthcare professional and use legitimate,
+                        regulated pharmacy services.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="article" id="article">
+    <div class="container article-content">
+
+        <div class="eyebrow">MedSleep UK | Sleep Wellness Guide</div>
+
+        <h2 class="reveal">Understanding the Importance of Quality Sleep</h2>
+
+        <p class="reveal">
+            Quality sleep plays an important role in physical and mental
+            wellbeing. It supports concentration, memory, emotional
+            balance and the body's natural recovery processes. However,
+            busy lifestyles, stress, irregular working hours and
+            environmental distractions can make restful nights difficult
+            for many people. Understanding these challenges is a useful
+            first step towards developing healthier sleeping habits.
+        </p>
+
+        <h2 class="reveal">Exploring Sleeping Aids and Sleep Support</h2>
+
+        <p class="reveal">
+            People experiencing sleep difficulties sometimes explore
+            different forms of sleep support. These may include lifestyle
+            adjustments, relaxation techniques and, where clinically
+            appropriate, medical treatment. The right approach depends
+            on individual circumstances. Sleeping medicines are not
+            suitable for everyone and can have side effects, interactions
+            and other risks. A qualified healthcare professional should
+            assess ongoing symptoms before medication is considered.
+        </p>
+
+        <div class="highlight reveal">
+            <p>
+                Remember that sleeping medication should never be selected,
+                combined or adjusted without appropriate professional
+                guidance. A regulated healthcare provider can explain
+                potential risks and suitable alternatives.
+            </p>
+        </div>
+
+        <h2 class="reveal">What Makes a Healthy Bedtime Routine?</h2>
+
+        <p class="reveal">
+            A healthy bedtime routine does not need to be complicated.
+            Keeping a regular sleeping schedule, making the bedroom
+            comfortable, reducing evening distractions and allowing
+            enough time to relax can all contribute to a more organised
+            approach to sleep. Limiting caffeine late in the day and
+            creating a peaceful environment are practical habits
+            worth considering.
+        </p>
+
+        <h2 class="reveal">Learning More About MedSleep UK</h2>
+
+        <p class="reveal">
+            MedSleep UK is an online platform featuring categories
+            related to sleeping pills, anti-anxiety products, nootropics,
+            pain relief and other wellness-related products. Its website
+            also provides medical information and describes pharmacist
+            support. Visitors should independently verify the pharmacy's
+            registration, prescribing arrangements and regulatory
+            credentials before purchasing any medicine. Checking
+            product information and understanding applicable UK
+            healthcare requirements are important parts of making
+            informed decisions.
+        </p>
+
+        <h2 class="reveal">Taking a More Informed Approach to Sleep</h2>
+
+        <p class="reveal">
+            Better sleep is not always achieved through one product
+            or a single lifestyle adjustment. It often involves
+            understanding personal habits, identifying possible
+            disruptions and seeking suitable professional advice
+            when problems continue. If you regularly struggle to
+            sleep, experience excessive daytime tiredness or notice
+            symptoms such as interrupted breathing during sleep,
+            speak with your healthcare provider for an assessment.
+        </p>
+
+        <p class="reveal">
+            Ultimately, a thoughtful approach to sleep combines
+            everyday wellness habits with reliable information
+            and appropriate healthcare support. Learning about
+            available options through platforms such as MedSleep UK
+            can be a starting point for understanding the subject,
+            while professional guidance remains essential for
+            individual medical decisions.
+        </p>
+
+    </div>
+</main>
+
+<section class="closing reveal">
+    <div class="container">
+        <h2>Make Rest a Priority</h2>
+        <p>
+            A healthier sleep routine starts with understanding
+            your needs, creating a comfortable environment and
+            making informed choices about your wellbeing.
+        </p>
+        <a href="https://medsleepuk.com/"
+           class="hero-button"
+           target="_blank"
+           rel="noopener noreferrer">
+           Visit MedSleep UK
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Sleep Wellness Editorial | Educational Content</p>
+    <p style="margin-top:10px;">
+        This article is for general educational purposes only
+        and does not replace professional medical advice.
+    </p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const blocks = document.querySelectorAll(".story-block");
+    const images = document.querySelectorAll(".story-image");
+
+    // Reveal animations
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+        revealObserver.observe(element);
+    });
+
+    // Sticky pinned image stacking animation
+    const storyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            const activeIndex = Array.from(blocks).indexOf(entry.target);
+
+            blocks.forEach((block, index) => {
+                block.classList.toggle(
+                    "active",
+                    index === activeIndex
+                );
+            });
+
+            images.forEach((image, index) => {
+                image.classList.toggle(
+                    "active",
+                    index === activeIndex
+                );
+            });
+        });
+    }, {
+        rootMargin: "-35% 0px -35% 0px",
+        threshold: 0
+    });
+
+    blocks.forEach(block => {
+        storyObserver.observe(block);
+    });
+
+});
+</script>
+
+</body>
+</html>
